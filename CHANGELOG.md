@@ -2,6 +2,14 @@
 
 All notable changes to `k-id-ulid` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `is_valid`, `to_bytes`, `from_bytes`, `compare`, and `increment_random` public APIs.
+
+### Changed
+- Optimized `encode_ulid` and `decode_ulid` with branchless 40-bit block packing/unpacking.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
