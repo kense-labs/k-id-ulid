@@ -1,1 +1,15 @@
-{"scope":"按 [ULID 规范](https://github.com/ulid/spec) 编解码 48 位毫秒和十字节随机段，解析接受大小写，拒绝非法字母和溢出。generate 使用 K 标准库 random_bytes，固定熵接口供可重现输入。未实现同毫秒单调递增，未证明熵质量。","domain":"九个时间戳、五种离线生成的熵序列及三种长度，以大整数整体拆分为独立编码表，核对文本、逆转换和失败保留。端到端另测固定样例、非法首位、长度及系统熵往返。","mutant":["millis > 281474976710655","millis >= 281474976710655"]}
+{
+  "scope": "按 [ULID 规范](https://github.com/ulid/spec) 编解码 48 位毫秒和十字节随机段，解析接受大小写，拒绝非法字母和溢出。generate 使用 K 标准库 random_bytes，固定熵接口供可重现输入。未实现同毫秒单调递增，未证明熵质量。",
+  "domain": "九个时间戳、五种离线生成的熵序列及三种长度，以大整数整体拆分为独立编码表，核对文本、逆转换和失败保留。端到端另测固定样例、非法首位、长度及系统熵往返。",
+  "mutant": [
+    "    if millis < 0 || millis > 281474976710655",
+    "    if millis < 0 || millis >= 281474976710655"
+  ],
+  "verifiedBounds": {
+    "full": 136,
+    "prefix": 135,
+    "previousFull": 135,
+    "previousSource": "b0f050a38401b9e78a71186ad9683b6aae8f3dad",
+    "preservedRowsSha256": "a1c6315121d4c390d173b1fb8067903761cdb404b58f0da49e02131585edb106"
+  }
+}
